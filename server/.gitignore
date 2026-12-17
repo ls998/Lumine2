@@ -1,0 +1,14 @@
+.claude/
+__pycache__/
+*.pt
+*.jsonl
+logs/
+.venv/
+.venv-windows/
+.install-cache/
+build/
+dist/
+*.egg-info/
+results/
+*.out
+*.so
