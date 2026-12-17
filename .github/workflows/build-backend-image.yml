@@ -12,13 +12,22 @@ on:
       - server/requirements-container.txt
       - server/sash/**
   workflow_dispatch:
+    inputs:
+      image_variant:
+        description: Image tag and cache namespace for this build
+        type: choice
+        options:
+          - sm89
+          - sm89-fast
+        default: sm89
+        required: true
 
 permissions:
   contents: read
   packages: write
 
 concurrency:
-  group: backend-image-${{ github.ref }}
+  group: backend-image-${{ github.ref }}-${{ inputs.image_variant || 'sm89' }}
   cancel-in-progress: false
 
 jobs:
@@ -49,7 +58,7 @@ jobs:
         with:
           images: ghcr.io/ls998/lumine2
           tags: |
-            type=raw,value=sm89
+            type=raw,value=${{ inputs.image_variant || 'sm89' }}
             type=sha,prefix=sha-
           labels: |
             org.opencontainers.image.source=https://github.com/ls998/Lumine2
@@ -62,5 +71,5 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=registry,ref=ghcr.io/ls998/lumine2:buildcache-sm89
-          cache-to: type=registry,ref=ghcr.io/ls998/lumine2:buildcache-sm89,mode=max,oci-mediatypes=true,image-manifest=true
+          cache-from: type=registry,ref=ghcr.io/ls998/lumine2:buildcache-${{ inputs.image_variant || 'sm89' }}
+          cache-to: type=registry,ref=ghcr.io/ls998/lumine2:buildcache-${{ inputs.image_variant || 'sm89' }},mode=max,oci-mediatypes=true,image-manifest=true

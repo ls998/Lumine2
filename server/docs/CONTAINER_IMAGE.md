@@ -1,7 +1,9 @@
 # Linux container image
 
-After a successful GitHub Actions build, the public image is available as
-`ghcr.io/ls998/lumine2:sm89`. It is built for Linux/AMD64 and RTX 4090
+After a successful default GitHub Actions build, the image is available as
+`ghcr.io/ls998/lumine2:sm89`. A manually dispatched `sm89-fast` variant uses
+its own image tag and BuildKit cache so it can build alongside the default.
+Images are built for Linux/AMD64 and RTX 4090
 (SM89), using the pinned CUDA 13.0 / PyTorch 2.12.0 base and Python 3.13.
 `causal-conv1d` and
 FlashAttention are compiled for SM89 only; the image does not use their
