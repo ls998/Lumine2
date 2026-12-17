@@ -36,3 +36,9 @@ sharing the image. The workflow removes large, unneeded tool directories from
 the ephemeral hosted runner before the build; it never builds the image on the
 developer host. A successful CPU-hosted build does not replace an RTX 4090 GPU
 smoke test.
+
+For the Runlayer deployment architecture and MCP adapter requirements, see
+[RUNLAYER_HANDOFF.md](RUNLAYER_HANDOFF.md).
+
+For manual and `gh` instructions to build this image using GitHub Actions, see
+[BUILD_IMAGE_WITH_ACTIONS.md](BUILD_IMAGE_WITH_ACTIONS.md).

@@ -59,7 +59,7 @@ jobs:
           images: ghcr.io/ls998/lumine2
           tags: |
             type=raw,value=${{ inputs.image_variant || 'sm89' }}
-            type=sha,prefix=sha-
+            type=sha,prefix=${{ inputs.image_variant || 'sm89' }}-sha-
           labels: |
             org.opencontainers.image.source=https://github.com/ls998/Lumine2
 
