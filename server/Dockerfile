@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 yanwk/comfyui-boot:base-cu130-pt212@sha256:2a3af5d65b8034c88b1a550cdfad90bcbf6686c7a60039e980a9722f390bb33e AS dependencies
+FROM yanwk/comfyui-boot:base-cu130-pt212@sha256:2a3af5d65b8034c88b1a550cdfad90bcbf6686c7a60039e980a9722f390bb33e AS dependencies
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -24,8 +24,7 @@ COPY server/requirements-container.txt ./requirements-container.txt
 RUN python3.13 -m pip install --no-cache-dir -r requirements-container.txt
 
 COPY server/ ./
-RUN chmod 755 docker/entrypoint.sh \
-    && python3.13 -m pip install --no-cache-dir --no-deps --no-build-isolation .
+RUN chmod 755 docker/entrypoint.sh
 
 FROM dependencies AS extension-build
 
