@@ -5,7 +5,8 @@ After a successful GitHub Actions build, the public image is available as
 (SM89), using the pinned CUDA 13.0 / PyTorch 2.12.0 base and Python 3.13.
 `causal-conv1d` and
 FlashAttention are compiled for SM89 only; the image does not use their
-portable fallbacks.
+portable fallbacks. Extension builds use up to four parallel jobs on the
+standard GitHub-hosted runner.
 
 The image contains the server and its runtime dependencies, not model weights.
 Keep the checkpoint on a separate host volume and mount it read-only:

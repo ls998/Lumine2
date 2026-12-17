@@ -4,7 +4,7 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1 \
     CUDA_HOME=/usr/local/cuda-13.0 \
     TORCH_CUDA_ARCH_LIST=8.9 \
-    MAX_JOBS=1 \
+    MAX_JOBS=4 \
     NVCC_THREADS=1
 
 WORKDIR /opt/lumine/server
