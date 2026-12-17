@@ -39,6 +39,8 @@ smoke test.
 
 For RunPod Pod setup, persistent model storage, endpoint access, and security,
 see [RUNPOD_HANDOFF.md](RUNPOD_HANDOFF.md).
+The starter Pod template configuration is at
+[`server/runpod-template.json`](../runpod-template.json).
 
 For manual and `gh` instructions to build this image using GitHub Actions, see
 [BUILD_IMAGE_WITH_ACTIONS.md](BUILD_IMAGE_WITH_ACTIONS.md).

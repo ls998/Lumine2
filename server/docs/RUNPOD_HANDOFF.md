@@ -6,6 +6,12 @@ Use the public image `ghcr.io/ls998/lumine2:sm89`. It was published by
 [Actions run 50002841464](https://github.com/ls998/Lumine2/actions/runs/50002841464)
 and verified as anonymously pullable. The experimental `sm89-fast` tag was
 not published; its build failed after the hosted runner lost communication.
+The starter Pod template settings are in
+[`server/runpod-template.json`](../runpod-template.json); select the GPU
+separately when you deploy a Pod. The JSON defines a reusable Pod template;
+it does not itself create or start a Pod. Its 50 GB container disk and 100 GB
+Pod volume are starter sizes; adjust them to fit the image, checkpoint, and
+your storage budget.
 
 The image targets Linux/AMD64 and SM89 (NVIDIA RTX 4090), with CUDA 13.0 and
 PyTorch 2.12. Run it on a GPU Pod with an NVIDIA GPU that supports SM89 and a
@@ -25,10 +31,12 @@ In the RunPod console:
    (one GPU).
 2. Set **Container Image** to `ghcr.io/ls998/lumine2:sm89`.
 3. Allocate container disk space for the image and its unpacked layers.
-4. Attach persistent storage for the model. A RunPod Network Volume is the
-   safer choice if the model should survive Pod deletion; RunPod mounts it at
-   `/workspace` by default. A Pod volume disk also mounts at `/workspace` by
-   default, but its lifetime is tied to the Pod.
+4. The starter template allocates a 100 GB Pod volume disk mounted at
+   `/workspace` for model files; increase it if your checkpoint needs more
+   room. This volume survives Pod restarts but is removed when the Pod is
+   terminated. If the checkpoint must survive Pod deletion, attach a RunPod
+   Network Volume at `/workspace` when creating the Pod instead. Network
+   Volumes are account resources and aren't embedded in the reusable template.
 5. Put the checkpoint under `/workspace/models/lumine2` and add the
    environment variable:
 
