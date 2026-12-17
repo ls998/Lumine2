@@ -1,7 +1,7 @@
 <h1 align="center">Server Installation Guide</h1>
 <p align="center">From environment setup to a running service, in five steps.</p>
 <p align="center"><strong>English</strong> · <a href="INSTALL.zh-CN.md">简体中文</a></p>
-<p align="center"><a href="../../README.md#quick-start">Quick start</a> · <a href="../README.md">Server</a> · <a href="CONFIGURATION.md">Configuration</a> · <a href="../../client/docs/INSTALL.md">Client installation</a></p>
+<p align="center"><a href="../../README.md#quick-start">Quick start</a> · <a href="../README.md">Server</a> · <a href="CONFIGURATION.md">Configuration</a> · <a href="CONTAINER_IMAGE.md">Linux container image</a> · <a href="../../client/docs/INSTALL.md">Client installation</a></p>
 
 <table align="center" width="100%" style="display: table; width: 100%; table-layout: fixed;">
   <tr>

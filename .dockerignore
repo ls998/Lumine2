@@ -1,0 +1,17 @@
+.git
+.github
+android-hello-world
+client
+docs
+server/.install-cache
+server/.venv
+server/.venv-windows
+server/**/__pycache__
+server/**/*.py[cod]
+server/**/*.egg-info
+server/tests
+server/docs
+*.safetensors
+*.pt
+*.pth
+*.ckpt
